@@ -164,6 +164,12 @@ export class YunoApiService {
         countryCode: 'US',
         language: 'es',
         showLoading: false,
+        card: {
+          type: 'step',
+          styles: '',
+          cardSaveEnable: false,
+          texts: {},
+        },
         yunoCreatePayment: async (
           oneTimeToken: string,
           tokenWithInformation: any
@@ -209,8 +215,9 @@ export class YunoApiService {
       // Mount the checkout UI with required parameters
       console.log('✅ Mounting checkout UI');
       await yuno.mountCheckoutLite({
-        paymentMethodType: 'GOOGLE_PAY',
+        paymentMethodType: 'CARD',
       });
+      // await yuno.mountSeamlessCheckout();
 
       resolve(yuno);
     } catch (error) {
